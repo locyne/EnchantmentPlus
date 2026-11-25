@@ -28,7 +28,7 @@ public final class ClothConfigScreen {
                 .build());
         general.addEntry(eb.startIntField(Component.translatable("enchantmentplus.config.table"), cfg.tableMaxLevel)
                 .setMin(1)
-                .setMax(EnchantmentPlusConfig.TABLE_HARD_MAX)
+                .setMax(EnchantmentPlusConfig.ABSOLUTE_MAX)
                 .setDefaultValue(10)
                 .setSaveConsumer(v -> cfg.tableMaxLevel = v)
                 .setTooltip(Component.translatable("enchantmentplus.config.table.tooltip"))

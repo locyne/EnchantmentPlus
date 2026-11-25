@@ -29,7 +29,6 @@ public final class EnchantmentPlusConfig {
     private static final Path CONFIG_PATH = Path.of("config", "enchantmentplus.json");
 
     public static final int ABSOLUTE_MAX = 500;
-    public static final int TABLE_HARD_MAX = 50;
 
     /** Mechanically safe upper limits (config values are clamped to these). */
     private static final Map<String, Integer> HARD_CAPS = new LinkedHashMap<>();
@@ -51,6 +50,28 @@ public final class EnchantmentPlusConfig {
         HARD_CAPS.put("minecraft:piercing", 127);
         HARD_CAPS.put("minecraft:soul_speed", 100);
         HARD_CAPS.put("minecraft:riptide", 3);
+    }
+
+    /** Human-readable reason keys for enchantments whose cap is below 500. */
+    private static final Map<String, String> CAP_REASONS = new LinkedHashMap<>();
+    static {
+        CAP_REASONS.put("minecraft:infinity", "enchantmentplus.reason.infinity");
+        CAP_REASONS.put("minecraft:mending", "enchantmentplus.reason.mending");
+        CAP_REASONS.put("minecraft:silk_touch", "enchantmentplus.reason.silk_touch");
+        CAP_REASONS.put("minecraft:channeling", "enchantmentplus.reason.channeling");
+        CAP_REASONS.put("minecraft:aqua_affinity", "enchantmentplus.reason.aqua_affinity");
+        CAP_REASONS.put("minecraft:binding_curse", "enchantmentplus.reason.curse");
+        CAP_REASONS.put("minecraft:vanishing_curse", "enchantmentplus.reason.curse");
+        CAP_REASONS.put("minecraft:flame", "enchantmentplus.reason.flame");
+        CAP_REASONS.put("minecraft:depth_strider", "enchantmentplus.reason.depth_strider");
+        CAP_REASONS.put("minecraft:riptide", "enchantmentplus.reason.riptide");
+        CAP_REASONS.put("minecraft:quick_charge", "enchantmentplus.reason.quick_charge");
+        CAP_REASONS.put("minecraft:swift_sneak", "enchantmentplus.reason.swift_sneak");
+        CAP_REASONS.put("minecraft:frost_walker", "enchantmentplus.reason.frost_walker");
+        CAP_REASONS.put("minecraft:multishot", "enchantmentplus.reason.multishot");
+        CAP_REASONS.put("minecraft:loyalty", "enchantmentplus.reason.loyalty");
+        CAP_REASONS.put("minecraft:piercing", "enchantmentplus.reason.piercing");
+        CAP_REASONS.put("minecraft:soul_speed", "enchantmentplus.reason.soul_speed");
     }
 
     /** Defaults that differ from "min(10, hard cap)". */
@@ -204,6 +225,11 @@ public final class EnchantmentPlusConfig {
         return HARD_CAPS.getOrDefault(fullId, ABSOLUTE_MAX);
     }
 
+    /** Translation key explaining why an enchantment has a cap below 500, or null. */
+    public static String capReasonKey(String fullId) {
+        return CAP_REASONS.get(fullId);
+    }
+
     public static int defaultOf(String fullId) {
         return DEFAULT_OVERRIDES.getOrDefault(fullId, Math.min(10, hardCapOf(fullId)));
     }
@@ -259,7 +285,7 @@ public final class EnchantmentPlusConfig {
     }
 
     public static int tableMax() {
-        return Math.max(1, Math.min(Math.min(get().tableMaxLevel, TABLE_HARD_MAX), ABSOLUTE_MAX));
+        return Math.max(1, Math.min(get().tableMaxLevel, ABSOLUTE_MAX));
     }
 
     public static int lootMax() {
