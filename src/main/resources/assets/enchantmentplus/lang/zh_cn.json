@@ -5,5 +5,15 @@
   "enchantmentplus.config.reset": "恢复默认",
   "enchantmentplus.config.cancel": "取消",
   "enchantmentplus.config.saved": "已保存",
-  "enchantmentplus.config.reset_done": "已在编辑器中载入默认值"
+  "enchantmentplus.config.reset_done": "已在编辑器中载入默认值",
+  "enchantmentplus.config.general": "通用",
+  "enchantmentplus.config.levels": "附魔等级",
+  "enchantmentplus.config.roman": "使用罗马数字",
+  "enchantmentplus.config.roman.tooltip": "关闭 = 阿拉伯数字（1、10、100），开启 = 罗马数字（I、X、C）。",
+  "enchantmentplus.config.table": "附魔台最高等级",
+  "enchantmentplus.config.table.tooltip": "附魔台能提供的最高等级（硬上限 50）。",
+  "enchantmentplus.config.loot": "战利品 / 交易最高等级",
+  "enchantmentplus.config.creative": "创造模式总览最高等级",
+  "enchantmentplus.config.anvil_combine": "铁砧同级附魔书合并",
+  "enchantmentplus.config.anvil_cost": "铁砧合并经验消耗"
 }

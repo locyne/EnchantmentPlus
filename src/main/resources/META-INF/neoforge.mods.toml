@@ -5,12 +5,12 @@ issueTrackerURL="https://github.com/locyne/EnchantmentPlus/issues"
 
 [[mods]]
 modId="enchantmentplus"
-version="1.1.0"
-displayName="Enchantment Plus"
+version="1.2.0"
+displayName="Enchantment Plus · 附魔增强"
 authors="locyne"
 description='''
-Configurable enchantment max levels (up to 500), scaled enchanting table, loot and librarian trades, anvil book merging and Roman/Arabic level display.
-附魔增强：可配置每种附魔的最高等级、附魔台/战利品/村民交易缩放、铁砧同级附魔书合并、阿拉伯数字或罗马数字显示，并提供游戏内 JSON 配置界面。
+附魔增强：可配置每种附魔的最高等级（最高 500）、附魔台/战利品/村民交易缩放、铁砧同级附魔书合并、阿拉伯数字或罗马数字显示，并提供可视化配置界面。
+Configurable enchantment max levels (up to 500), scaled enchanting table, loot and librarian trades, anvil book merging, Roman/Arabic display and a visual config screen.
 '''
 iconFile="icon.png"
 displayTest="IGNORE_SERVER_VERSION"
