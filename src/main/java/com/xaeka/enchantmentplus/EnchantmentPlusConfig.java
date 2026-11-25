@@ -192,6 +192,54 @@ public final class EnchantmentPlusConfig {
         return GSON.toJson(defaults());
     }
 
+    public static java.util.List<String> enchantmentIds() {
+        java.util.List<String> ids = new java.util.ArrayList<>(VANILLA_IDS.length);
+        for (String id : VANILLA_IDS) {
+            ids.add("minecraft:" + id);
+        }
+        return ids;
+    }
+
+    public static int hardCapOf(String fullId) {
+        return HARD_CAPS.getOrDefault(fullId, ABSOLUTE_MAX);
+    }
+
+    public static int defaultOf(String fullId) {
+        return DEFAULT_OVERRIDES.getOrDefault(fullId, Math.min(10, hardCapOf(fullId)));
+    }
+
+    /** Vanilla translation key for an enchantment id, or null for modded ids. */
+    public static String translationKey(String fullId) {
+        if (fullId.startsWith("minecraft:")) {
+            return "enchantment.minecraft." + fullId.substring("minecraft:".length());
+        }
+        return null;
+    }
+
+    public static EnchantmentPlusConfig copyOfCurrent() {
+        EnchantmentPlusConfig copy = GSON.fromJson(currentJson(), EnchantmentPlusConfig.class);
+        if (copy == null) {
+            copy = defaults();
+        }
+        sanitize(copy);
+        return copy;
+    }
+
+    /** Persists a config edited by the GUI and makes it live immediately. */
+    public static synchronized void saveFromGui(EnchantmentPlusConfig cfg) {
+        try {
+            sanitize(cfg);
+            cfg.configVersion = 2;
+            Files.createDirectories(CONFIG_PATH.getParent());
+            Files.writeString(CONFIG_PATH, GSON.toJson(cfg), StandardCharsets.UTF_8);
+            instance = cfg;
+            arabic = "ARABIC".equalsIgnoreCase(cfg.displayMode);
+            LOGGER.info("[EnchantmentPlus] config saved from GUI ({} entries)", cfg.enchantments.size());
+        } catch (IOException e) {
+            LOGGER.error("[EnchantmentPlus] failed to save config from GUI", e);
+        }
+    }
+
     public static int maxLevel(Enchantment enchantment) {
         int vanilla = enchantment.definition().maxLevel();
         String id = idOf(enchantment);
