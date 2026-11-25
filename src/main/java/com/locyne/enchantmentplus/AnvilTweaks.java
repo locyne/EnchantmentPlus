@@ -1,4 +1,4 @@
-package com.xaeka.enchantmentplus;
+package com.locyne.enchantmentplus;
 
 import net.minecraft.core.Holder;
 import net.minecraft.world.Container;

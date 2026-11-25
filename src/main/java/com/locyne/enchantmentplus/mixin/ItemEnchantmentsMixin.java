@@ -1,6 +1,6 @@
-package com.xaeka.enchantmentplus.mixin;
+package com.locyne.enchantmentplus.mixin;
 
-import com.xaeka.enchantmentplus.EnchantmentPlusConfig;
+import com.locyne.enchantmentplus.EnchantmentPlusConfig;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.Constant;

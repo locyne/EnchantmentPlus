@@ -1,6 +1,6 @@
-package com.xaeka.enchantmentplus.client;
+package com.locyne.enchantmentplus.client;
 
-import com.xaeka.enchantmentplus.ConfigScreen;
+import com.locyne.enchantmentplus.ConfigScreen;
 import net.minecraft.client.gui.screens.Screen;
 
 public final class ConfigScreens {
@@ -14,7 +14,7 @@ public final class ConfigScreens {
      */
     public static Screen create(Screen parent) {
         try {
-            Class<?> cloth = Class.forName("com.xaeka.enchantmentplus.client.ClothConfigScreen");
+            Class<?> cloth = Class.forName("com.locyne.enchantmentplus.client.ClothConfigScreen");
             return (Screen) cloth.getMethod("create", Screen.class).invoke(null, parent);
         } catch (Throwable ignored) {
             return new ConfigScreen(parent);

@@ -1,4 +1,4 @@
-package com.xaeka.enchantmentplus;
+package com.locyne.enchantmentplus;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
