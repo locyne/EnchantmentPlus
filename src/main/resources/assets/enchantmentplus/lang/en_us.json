@@ -5,5 +5,15 @@
   "enchantmentplus.config.reset": "Reset to defaults",
   "enchantmentplus.config.cancel": "Cancel",
   "enchantmentplus.config.saved": "Saved",
-  "enchantmentplus.config.reset_done": "Defaults loaded into the editor"
+  "enchantmentplus.config.reset_done": "Defaults loaded into the editor",
+  "enchantmentplus.config.general": "General",
+  "enchantmentplus.config.levels": "Enchantment Levels",
+  "enchantmentplus.config.roman": "Use Roman numerals",
+  "enchantmentplus.config.roman.tooltip": "Off = Arabic numerals (1, 10, 100), on = Roman (I, X, C).",
+  "enchantmentplus.config.table": "Enchanting table max level",
+  "enchantmentplus.config.table.tooltip": "Highest level the enchanting table can offer (hard cap 50).",
+  "enchantmentplus.config.loot": "Loot / trade max level",
+  "enchantmentplus.config.creative": "Creative tab max level",
+  "enchantmentplus.config.anvil_combine": "Anvil same-level book merge",
+  "enchantmentplus.config.anvil_cost": "Anvil merge XP cost"
 }

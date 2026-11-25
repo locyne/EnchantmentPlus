@@ -1,6 +1,12 @@
-# EnchantmentPlus（附魔增强）v1.1.0 — Minecraft 26.3
+# EnchantmentPlus（附魔增强）v1.2.0 — Minecraft 26.3
 
 Fabric + NeoForge 通用（单 jar 双元数据），作者 locyne。
+
+## v1.2.0 变更
+
+- 新增 Cloth Config 可视化配置界面（分类 + 开关 + 数字输入框），安装 Cloth Config 和 Mod Menu 后在模组列表点击配置按钮即可；未安装 Cloth Config 时回退到内置 JSON 编辑器。
+- 模组名称与简介改为中英双语（Fabric/NeoForge 的元数据本身不支持按语言切换，这是加载器限制；界面文案会跟随游戏语言）。
+- 版本号 1.2.0，jar 名 EnchantmentPlus_v1.2.0_26.3.jar。
 
 ## v1.1.0 变更
 
