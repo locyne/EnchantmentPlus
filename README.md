@@ -1,6 +1,19 @@
-# EnchantmentPlus（附魔增强）v1.2.0 — Minecraft 26.3
+# EnchantmentPlus（附魔增强）v1.3.1 — Minecraft 26.3
 
 Fabric + NeoForge 通用（单 jar 双元数据），作者 locyne。
+
+## v1.3.1 变更
+
+- 修正饵钓（lure）硬上限：Java 版超过 5 级等待时间 ≤0，会永远不上钩，因此上限设为 5，默认 5。
+- 载入旧配置时会自动把超出新上限的值夹回并写回文件。
+- 版本号 1.3.1，jar 名 EnchantmentPlus_v1.3.1_26.3.jar。
+
+## v1.3.0 变更
+
+- 附魔列表每项新增悬停说明：显示可赋予等级范围，特殊附魔额外说明上限原因。
+- 取消附魔台 50 级的硬上限，`tableMaxLevel` 现在可设到 500（仍受每种附魔自身上限限制）。
+- Mod 元数据恢复为纯英文。
+- 版本号 1.3.0，jar 名 EnchantmentPlus_v1.3.0_26.3.jar。
 
 ## v1.2.0 变更
 
