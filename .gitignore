@@ -3,3 +3,4 @@ _launch-test.ps1
 *.log
 _launch-neoforge.ps1
 .idea/
+*.iml
