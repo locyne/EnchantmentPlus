@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "enchantmentplus",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "name": "Enchantment Plus",
   "description": "Configurable enchantment max levels (up to 500), scaled enchanting table, loot and librarian trades, anvil book merging, Roman/Arabic display and a visual config screen.",
   "authors": [
