@@ -63,11 +63,22 @@ public final class ClothConfigScreen {
             int cap = EnchantmentPlusConfig.hardCapOf(id);
             int value = cfg.enchantments.getOrDefault(id, EnchantmentPlusConfig.defaultOf(id));
             int def = EnchantmentPlusConfig.defaultOf(id);
+            java.util.List<Component> tips = new java.util.ArrayList<>();
+            tips.add(Component.translatable("enchantmentplus.tooltip.range", 1, cap));
+            if (cap >= EnchantmentPlusConfig.ABSOLUTE_MAX) {
+                tips.add(Component.translatable("enchantmentplus.tooltip.no_limit"));
+            } else {
+                String reasonKey = EnchantmentPlusConfig.capReasonKey(id);
+                if (reasonKey != null) {
+                    tips.add(Component.translatable("enchantmentplus.tooltip.reason", Component.translatable(reasonKey)));
+                }
+            }
             levels.addEntry(eb.startIntField(label, value)
                     .setMin(1)
                     .setMax(cap)
                     .setDefaultValue(def)
                     .setSaveConsumer(v -> cfg.enchantments.put(id, v))
+                    .setTooltip(tips.toArray(new Component[0]))
                     .build());
         }
 
