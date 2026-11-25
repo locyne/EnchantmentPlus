@@ -1,0 +1,9 @@
+{
+  "enchantmentplus.config.title": "附魔增强配置",
+  "enchantmentplus.config.placeholder": "在这里编辑 JSON 配置",
+  "enchantmentplus.config.save": "保存",
+  "enchantmentplus.config.reset": "恢复默认",
+  "enchantmentplus.config.cancel": "取消",
+  "enchantmentplus.config.saved": "已保存",
+  "enchantmentplus.config.reset_done": "已在编辑器中载入默认值"
+}

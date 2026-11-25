@@ -1,0 +1,9 @@
+{
+  "enchantmentplus.config.title": "EnchantmentPlus Configuration",
+  "enchantmentplus.config.placeholder": "Edit the JSON config here",
+  "enchantmentplus.config.save": "Save",
+  "enchantmentplus.config.reset": "Reset to defaults",
+  "enchantmentplus.config.cancel": "Cancel",
+  "enchantmentplus.config.saved": "Saved",
+  "enchantmentplus.config.reset_done": "Defaults loaded into the editor"
+}

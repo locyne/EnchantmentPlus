@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "enchantmentplus",
+  "version": "1.1.0",
+  "name": "Enchantment Plus",
+  "description": "Configurable enchantment max levels (up to 500), scaled enchanting table, loot and librarian trades, anvil book merging and Roman/Arabic level display.",
+  "authors": [
+    "locyne"
+  ],
+  "license": "MIT",
+  "icon": "icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.xaeka.enchantmentplus.fabric.EnchantmentPlusFabric"
+    ],
+    "modmenu": [
+      "com.xaeka.enchantmentplus.fabric.EnchantmentPlusModMenu"
+    ]
+  },
+  "mixins": [
+    "enchantmentplus.fabric.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": ">=26.3 <26.4"
+  }
+}

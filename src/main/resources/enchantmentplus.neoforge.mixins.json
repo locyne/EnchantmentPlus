@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.xaeka.enchantmentplus.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "EnchantmentMixin",
+    "ItemEnchantmentsMixin",
+    "ItemEnchantmentsMutableMixin",
+    "EnchantmentHelperMixin",
+    "EnchantRandomlyFunctionMixin",
+    "AnvilMenuNeoForgeMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
