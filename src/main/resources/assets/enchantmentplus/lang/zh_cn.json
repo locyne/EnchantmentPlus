@@ -34,5 +34,6 @@
   "enchantmentplus.reason.multishot": "18 级箭矢形成完整圆形，超过 18 级会开始向反方向发射",
   "enchantmentplus.reason.loyalty": "超过 86 级三叉戟回收时会绕圈无法拾取，超过 127 级完全失效",
   "enchantmentplus.reason.piercing": "超过 127 级箭矢将无法穿透实体",
-  "enchantmentplus.reason.soul_speed": "速度过快会难以控制，上限 100 级（默认 5 级）"
+  "enchantmentplus.reason.soul_speed": "速度过快会难以控制，上限 100 级（默认 5 级）",
+  "enchantmentplus.reason.lure": "超过 5 级后等待时间会小于等于 0，Java 版会永远不上钩（基岩版则会立即上钩）"
 }

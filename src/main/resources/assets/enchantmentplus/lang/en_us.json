@@ -34,5 +34,6 @@
   "enchantmentplus.reason.multishot": "level 18 forms a complete circle; above 18 arrows start firing backwards",
   "enchantmentplus.reason.loyalty": "above 86 the trident spins at your feet and cannot be picked up; above 127 it stops working",
   "enchantmentplus.reason.piercing": "above 127 arrows can no longer pierce entities",
-  "enchantmentplus.reason.soul_speed": "very high speed becomes uncontrollable; capped at 100 (default 5)"
+  "enchantmentplus.reason.soul_speed": "very high speed becomes uncontrollable; capped at 100 (default 5)",
+  "enchantmentplus.reason.lure": "above level 5 the wait time becomes <= 0, so the bobber never bites in Java (Bedrock bites instantly)"
 }

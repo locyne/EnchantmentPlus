@@ -49,6 +49,7 @@ public final class EnchantmentPlusConfig {
         HARD_CAPS.put("minecraft:loyalty", 86);
         HARD_CAPS.put("minecraft:piercing", 127);
         HARD_CAPS.put("minecraft:soul_speed", 100);
+        HARD_CAPS.put("minecraft:lure", 5);
         HARD_CAPS.put("minecraft:riptide", 3);
     }
 
@@ -72,6 +73,7 @@ public final class EnchantmentPlusConfig {
         CAP_REASONS.put("minecraft:loyalty", "enchantmentplus.reason.loyalty");
         CAP_REASONS.put("minecraft:piercing", "enchantmentplus.reason.piercing");
         CAP_REASONS.put("minecraft:soul_speed", "enchantmentplus.reason.soul_speed");
+        CAP_REASONS.put("minecraft:lure", "enchantmentplus.reason.lure");
     }
 
     /** Defaults that differ from "min(10, hard cap)". */
@@ -139,7 +141,7 @@ public final class EnchantmentPlusConfig {
                 boolean hasVersion = json.contains("\"configVersion\"");
                 EnchantmentPlusConfig loaded = GSON.fromJson(json, EnchantmentPlusConfig.class);
                 if (loaded != null) {
-                    sanitize(loaded);
+                    boolean clamped = sanitize(loaded);
                     if (!hasVersion || loaded.configVersion != 2) {
                         try {
                             Files.copy(CONFIG_PATH, CONFIG_PATH.resolveSibling("enchantmentplus.json.v1.bak"),
@@ -149,6 +151,10 @@ public final class EnchantmentPlusConfig {
                         Files.writeString(CONFIG_PATH, GSON.toJson(def), StandardCharsets.UTF_8);
                         LOGGER.info("[EnchantmentPlus] migrated config to v2 defaults (old file backed up as enchantmentplus.json.v1.bak)");
                         return def;
+                    }
+                    if (clamped) {
+                        Files.writeString(CONFIG_PATH, GSON.toJson(loaded), StandardCharsets.UTF_8);
+                        LOGGER.info("[EnchantmentPlus] clamped config values to current hard caps");
                     }
                     LOGGER.info("[EnchantmentPlus] loaded config: {} entries, display={}, tableMax={}, lootMax={}",
                             loaded.enchantments.size(), loaded.displayMode, loaded.tableMaxLevel, loaded.lootMaxLevel);
@@ -165,7 +171,8 @@ public final class EnchantmentPlusConfig {
         return def;
     }
 
-    private static void sanitize(EnchantmentPlusConfig cfg) {
+    private static boolean sanitize(EnchantmentPlusConfig cfg) {
+        boolean changed = false;
         if (cfg.displayMode == null || (!cfg.displayMode.equalsIgnoreCase("ARABIC") && !cfg.displayMode.equalsIgnoreCase("ROMAN"))) {
             cfg.displayMode = "ARABIC";
         }
@@ -184,6 +191,15 @@ public final class EnchantmentPlusConfig {
         if (cfg.enchantments == null) {
             cfg.enchantments = new LinkedHashMap<>();
         }
+        for (Map.Entry<String, Integer> entry : cfg.enchantments.entrySet()) {
+            int cap = hardCapOf(entry.getKey());
+            int clamped = Math.max(1, Math.min(entry.getValue() == null ? 1 : entry.getValue(), cap));
+            if (!Integer.valueOf(clamped).equals(entry.getValue())) {
+                entry.setValue(clamped);
+                changed = true;
+            }
+        }
+        return changed;
     }
 
     /** Applies a JSON string (from the in-game editor). Returns an error message or null. */
