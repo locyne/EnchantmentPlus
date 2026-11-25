@@ -1,6 +1,13 @@
-# EnchantmentPlus（附魔增强）v1.2.0 — Minecraft 26.3
+# EnchantmentPlus（附魔增强）v1.3.0 — Minecraft 26.3
 
 Fabric + NeoForge 通用（单 jar 双元数据），作者 locyne。
+
+## v1.3.0 变更
+
+- 附魔列表每项新增悬停说明：显示可赋予等级范围，特殊附魔额外说明上限原因。
+- 取消附魔台 50 级的硬上限，`tableMaxLevel` 现在可设到 500（仍受每种附魔自身上限限制）。
+- Mod 元数据恢复为纯英文。
+- 版本号 1.3.0，jar 名 EnchantmentPlus_v1.3.0_26.3.jar。
 
 ## v1.2.0 变更
 
