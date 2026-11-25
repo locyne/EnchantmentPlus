@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "enchantmentplus",
-  "version": "1.2.0",
-  "name": "Enchantment Plus · 附魔增强",
-  "description": "可配置每种附魔的最高等级（最高 500）、附魔台/战利品/村民交易缩放、铁砧同级附魔书合并与数字显示，带可视化配置界面。Configurable enchantment max levels with a visual config screen.",
+  "version": "1.3.0",
+  "name": "Enchantment Plus",
+  "description": "Configurable enchantment max levels (up to 500), scaled enchanting table, loot and librarian trades, anvil book merging, Roman/Arabic display and a visual config screen.",
   "authors": [
     "locyne"
   ],
