@@ -158,3 +158,8 @@ build.ps1                        构建脚本
 MIT © 2026 locyne。
 
 硬上限与机制说明参考 [中文 Minecraft Wiki](https://zh.minecraft.wiki/) 对应附魔页面。
+
+## 免责声明
+
+本项目为非官方模组，与 Mojang Studios / Microsoft 无关；Minecraft 是 Mojang 的商标。
+第三方依赖与致谢见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
