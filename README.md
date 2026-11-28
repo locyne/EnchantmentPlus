@@ -1,6 +1,11 @@
-# EnchantmentPlus（附魔增强）v1.3.1 — Minecraft 26.3
+# EnchantmentPlus（附魔增强）v1.4.0 — Minecraft 26.3
 
 Fabric + NeoForge 通用（单 jar 双元数据），作者 locyne。
+
+## v1.4.0 变更
+
+- Java 包名由 `com.xaeka.enchantmentplus` 迁移为 `com.locyne.enchantmentplus`（模组 ID、配置路径、行为均不变）。
+- 版本号 1.4.0，jar 名 EnchantmentPlus_v1.4.0_26.3.jar。
 
 ## v1.3.1 变更
 

@@ -1,6 +1,6 @@
-package com.xaeka.enchantmentplus.fabric;
+package com.locyne.enchantmentplus.fabric;
 
-import com.xaeka.enchantmentplus.EnchantmentPlusConfig;
+import com.locyne.enchantmentplus.EnchantmentPlusConfig;
 import net.fabricmc.api.ModInitializer;
 
 public class EnchantmentPlusFabric implements ModInitializer {

@@ -1,6 +1,6 @@
-package com.xaeka.enchantmentplus.mixin;
+package com.locyne.enchantmentplus.mixin;
 
-import com.xaeka.enchantmentplus.EnchantmentPlusConfig;
+import com.locyne.enchantmentplus.EnchantmentPlusConfig;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.util.Mth;

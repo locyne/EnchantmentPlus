@@ -54,7 +54,7 @@ if ($LASTEXITCODE -ne 0) { throw "javac failed" }
 
 Copy-Item (Join-Path $root "src\main\resources\*") $out -Recurse -Force
 
-$jarPath = Join-Path $dist "EnchantmentPlus_v1.3.1_26.3.jar"
+$jarPath = Join-Path $dist "EnchantmentPlus_v1.4.0_26.3.jar"
 if (Test-Path $jarPath) { Remove-Item $jarPath -Force }
 & $jarTool --create --file $jarPath -C $out .
 if ($LASTEXITCODE -ne 0) { throw "jar failed" }

@@ -1,6 +1,6 @@
-package com.xaeka.enchantmentplus.client;
+package com.locyne.enchantmentplus.client;
 
-import com.xaeka.enchantmentplus.EnchantmentPlusConfig;
+import com.locyne.enchantmentplus.EnchantmentPlusConfig;
 import me.shedaniel.clothconfig2.api.ConfigBuilder;
 import me.shedaniel.clothconfig2.api.ConfigCategory;
 import me.shedaniel.clothconfig2.api.ConfigEntryBuilder;

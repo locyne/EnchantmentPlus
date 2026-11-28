@@ -1,8 +1,8 @@
-package com.xaeka.enchantmentplus.fabric;
+package com.locyne.enchantmentplus.fabric;
 
 import com.terraformersmc.modmenu.api.ConfigScreenFactory;
 import com.terraformersmc.modmenu.api.ModMenuApi;
-import com.xaeka.enchantmentplus.client.ConfigScreens;
+import com.locyne.enchantmentplus.client.ConfigScreens;
 
 public class EnchantmentPlusModMenu implements ModMenuApi {
     @Override

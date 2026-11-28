@@ -1,6 +1,6 @@
-package com.xaeka.enchantmentplus.neoforge;
+package com.locyne.enchantmentplus.neoforge;
 
-import com.xaeka.enchantmentplus.client.ConfigScreens;
+import com.locyne.enchantmentplus.client.ConfigScreens;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
