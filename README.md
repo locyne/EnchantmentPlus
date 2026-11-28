@@ -1,90 +1,160 @@
-# EnchantmentPlus（附魔增强）v1.4.0 — Minecraft 26.3
+# Enchantment Plus · 附魔增强
 
-Fabric + NeoForge 通用（单 jar 双元数据），作者 locyne。
+Minecraft 26.3 · Fabric + NeoForge 通用 · 作者 locyne
 
-## v1.4.0 变更
+Enchantment Plus is a Fabric/NeoForge mod for Minecraft 26.3 that makes enchantment maximum levels configurable (1–500), scales the enchanting table, loot and librarian trades, adds anvil book merging with level-scaled XP costs, and ships a Cloth Config settings screen with a built-in JSON editor fallback.
 
-- Java 包名由 `com.xaeka.enchantmentplus` 迁移为 `com.locyne.enchantmentplus`（模组 ID、配置路径、行为均不变）。
-- 版本号 1.4.0，jar 名 EnchantmentPlus_v1.4.0_26.3.jar。
+## 功能
 
-## v1.3.1 变更
+- **逐附魔配置等级**：每种附魔单独设置 1–500 级，特殊附魔自动限制在安全上限。
+- **附魔台缩放**：30 级附魔台按比例映射到配置上限，可到 500 级（仍受单附魔上限限制）。
+- **战利品 / 村民交易**：随机附魔等级上限可配置，图书管理员价格按等级计算并在 64 封顶。
+- **铁砧合并**：两本同级、单附魔的附魔书合成高一级，固定 1 级经验，不超过配置上限。
+- **铁砧费用缩放**：把某个附魔的上限调高后，达到新上限所需的经验仍接近原版最高级的消耗。
+- **数字显示**：阿拉伯数字或罗马数字（1 / I、106 / CVI），默认阿拉伯数字。
+- **可视化配置**：安装 Cloth Config 后可在 Mod Menu / NeoForge 模组列表打开分类配置界面；未安装时回退到内置 JSON 编辑器。
+- **中英文界面**：GUI 文案跟随游戏语言；模组元数据保持英文。
 
-- 修正饵钓（lure）硬上限：Java 版超过 5 级等待时间 ≤0，会永远不上钩，因此上限设为 5，默认 5。
-- 载入旧配置时会自动把超出新上限的值夹回并写回文件。
-- 版本号 1.3.1，jar 名 EnchantmentPlus_v1.3.1_26.3.jar。
+## 环境要求
 
-## v1.3.0 变更
-
-- 附魔列表每项新增悬停说明：显示可赋予等级范围，特殊附魔额外说明上限原因。
-- 取消附魔台 50 级的硬上限，`tableMaxLevel` 现在可设到 500（仍受每种附魔自身上限限制）。
-- Mod 元数据恢复为纯英文。
-- 版本号 1.3.0，jar 名 EnchantmentPlus_v1.3.0_26.3.jar。
-
-## v1.2.0 变更
-
-- 新增 Cloth Config 可视化配置界面（分类 + 开关 + 数字输入框），安装 Cloth Config 和 Mod Menu 后在模组列表点击配置按钮即可；未安装 Cloth Config 时回退到内置 JSON 编辑器。
-- 模组名称与简介改为中英双语（Fabric/NeoForge 的元数据本身不支持按语言切换，这是加载器限制；界面文案会跟随游戏语言）。
-- 版本号 1.2.0，jar 名 EnchantmentPlus_v1.2.0_26.3.jar。
-
-## v1.1.0 变更
-
-- 默认显示改为阿拉伯数字（displayMode=ARABIC）。
-- 普通附魔默认最高 10 级；附魔台/战利品/村民交易默认上限也改为 10。
-- 特殊附魔硬上限按 wiki 修正（见下表）。
-- 新增游戏内配置界面（JSON 编辑器）：Mod Menu → Enchantment Plus → Config；NeoForge：模组列表 → Enchantment Plus → Config。保存后立即生效，也会写回 config/enchantmentplus.json。
-- 铁砧附魔/合并的经验消耗按“原版最高级 = 配置最高级”等比缩放（锋利 V 原版 5 级 → 配置 10 级时锋利 X 仍是 5 级）。
-- 作者改为 locyne，版本 1.1.0，jar 命名改为 EnchantmentPlus_v1.1.0_26.3.jar。
-
-## 默认值
-
-| 项目 | 默认 |
+| 项目 | 要求 |
 |---|---|
-| displayMode | ARABIC |
-| tableMaxLevel | 10 |
-| lootMaxLevel | 10 |
-| creativeAllLevelsCap | 10 |
-| anvilCombine / anvilCombineCost | true / 1 |
-| 普通附魔 | 10 |
-| 多重射击 | 5（上限 18） |
-| 灵魂疾行 | 5（上限 100） |
-
-## 硬上限（即使配置更大也会被压回）
-
-| 附魔 | 上限 | 依据 |
-|---|---|---|
-| 忠诚 loyalty | 86 | >86 会绕圈无法拾取，>127 失效 |
-| 多重射击 multishot | 18 | 18 级箭矢成完整圆形 |
-| 快速装填 quick_charge | 5 | 5 级瞬间装填 |
-| 冰霜行者 frost_walker | 14 | 14 级范围最大 |
-| 穿透 piercing | 127 | >127 无法穿透 |
-| 迅捷潜行 swift_sneak | 5 | 5 级达到步行速度 |
-| 灵魂疾行 soul_speed | 100 | 速度上限保护 |
-| 深海探索者 depth_strider | 3 | 原版上限 |
-| 穿刺 impaling | 500 | 无机制上限 |
-| 水下呼吸 respiration | 500 | 无机制上限 |
-| 无限/经验修补/精准采集/引雷/多重射击(1级语义)/水下速掘/诅咒/火矢 | 1 | 只有 1 级有意义 |
-| 其它 | 500 | 可调 |
+| Minecraft | 26.3 |
+| 加载器 | Fabric Loader 0.20.1+ 或 NeoForge 26.3.0.117+ |
+| Java | 25（游戏自带运行时即可） |
+| 可选 | Cloth Config（可视化配置）、Mod Menu（Fabric 配置入口） |
 
 ## 安装
 
-把 EnchantmentPlus_v1.1.0_26.3.jar 放进 mods/（Fabric 或 NeoForge）。
-首次启动生成 config/enchantmentplus.json；从 v1.0.0 升级会自动备份旧文件为 enchantmentplus.json.v1.bak 并生成 v2 默认值。
+1. 把 EnchantmentPlus_v1.4.0_26.3.jar 放进 mods/。
+2. 首次启动生成 config/enchantmentplus.json。
+3. Fabric 与 NeoForge 共用同一个 jar，不需要分别下载。
+
+从 v1.0.0 升级时，旧配置会备份为 enchantmentplus.json.v1.bak 并生成 v2 默认值；从 v1.3.1 起，超出硬上限的旧值会在加载时自动夹回并写回文件。
 
 ## 配置
 
-字段：configVersion / displayMode / tableMaxLevel / lootMaxLevel / anvilCombine / anvilCombineCost / creativeAllLevelsCap / unknownEnchantmentMaxLevel / enchantments{id:level}。
+### 图形界面
 
-- 改 JSON 后重启（冷修改），或在游戏内 GUI 里改并保存（立即生效）。
-- 等级 >255 需要客户端和服务端都装本模组。
-- 铁砧合并只处理“两本书各 1 个附魔且相同、同级”的情况。
+- Fabric：Mod Menu → Enchantment Plus → 配置按钮。
+- NeoForge：模组列表 → Enchantment Plus → Config。
+- 需要 Cloth Config；没有 Cloth Config 时打开内置 JSON 编辑器。
+- 保存后立即生效，并写回 config/enchantmentplus.json；也可以直接改文件后重启（冷修改）。
 
-## Re-covered 附魔书纹理
+### 配置字段
 
-已把两个实例里的 Re-covered.zip 内 assets/minecraft/items/enchanted_book.json 的每个附魔等级区间从原版上限扩展到 1~500（备份为 Re-covered.zip.bak）。
-这样 10 级以上的附魔书仍会使用对应附魔的书皮，而不是退回默认书皮。
+| 字段 | 默认 | 说明 |
+|---|---|---|
+| configVersion | 2 | 配置版本，用于自动迁移 |
+| displayMode | ARABIC | ARABIC 或 ROMAN |
+| tableMaxLevel | 10 | 附魔台最高等级，1–500 |
+| lootMaxLevel | 10 | 战利品/交易随机附魔最高等级 |
+| anvilCombine | true | 是否启用同级附魔书 +1 |
+| anvilCombineCost | 1 | 合并消耗的经验等级 |
+| creativeAllLevelsCap | 10 | 创造模式“所有等级”总览的上限 |
+| unknownEnchantmentMaxLevel | -1 | 未列出的附魔：-1 表示保持原版上限 |
+| enchantments | 见下 | 附魔 ID → 最高等级 |
 
-## 构建
+### 默认等级
 
-    powershell -ExecutionPolicy Bypass -File build.ps1
+- 普通附魔默认 10 级；
+- 多重射击、灵魂疾行默认 5 级；
+- 有更低硬上限的附魔默认等于其硬上限（例如无限 1 级、深海探索者 3 级、饵钓 5 级）。
 
-产物：build/EnchantmentPlus_v1.1.0_26.3.jar。
+### 硬上限
+
+硬上限是模组内置的安全上限：配置写得再大也会被压回，目的是避免原版机制在过高等级下出现异常。
+
+| 附魔 | 硬上限 | 原因 |
+|---|---|---|
+| 忠诚 loyalty | 86 | 超过 86 级三叉戟回收时会绕圈无法拾取，超过 127 级完全失效 |
+| 多重射击 multishot | 18 | 18 级箭矢形成完整圆形，再高会向反方向发射 |
+| 快速装填 quick_charge | 5 | 5 级即可瞬间装填 |
+| 冰霜行者 frost_walker | 14 | 14 级冰面范围达到最大 |
+| 穿透 piercing | 127 | 超过 127 级箭矢无法穿透实体 |
+| 迅捷潜行 swift_sneak | 5 | 5 级达到正常步行速度 |
+| 灵魂疾行 soul_speed | 100 | 速度过快会失控 |
+| 深海探索者 depth_strider | 3 | 原版上限，更高无额外效果 |
+| 激流 riptide | 3 | 原版上限，更高无额外效果 |
+| 饵钓 lure | 5 | Java 版超过 5 级等待时间 ≤0，会永远不上钩 |
+| 无限、经验修补、精准采集、引雷、水下速掘、诅咒、火矢 | 1 | 只有 1 级有效果 |
+| 穿刺 impaling、水下呼吸 respiration 及其它普通附魔 | 500 | 无机制上限 |
+
+### 附魔台说明
+
+附魔台实际给出的等级 = min（该附魔配置上限，tableMaxLevel）。
+例如锋利设为 500、tableMaxLevel 设为 500，30 级附魔台就能出 500 级锋利；默认两者都是 10。
+
+### 铁砧费用缩放
+
+铁砧附魔/合并的经验费用会按“原版最高级 / 配置最高级”的比例缩放：
+原版锋利 V 需要 5 级经验，配置锋利上限为 10 时，锋利 X 仍约需 5 级；上限 500 时也不会出现 500 级的天价费用。
+
+## 已知限制
+
+- 等级超过 255 的附魔需要客户端和服务端都安装本模组；原版客户端收到会报错。
+- 铁砧合并只处理“两本书各只有 1 个附魔且附魔相同、等级相同”的情况；多附魔书仍走原版逻辑。
+- 联机时客户端与服务端的配置应保持一致，否则附魔台预览可能与服务端结果不同。
+- 附魔台只有 1–30 级的三档报价，等级映射是线性的，低等级台子不会直接给到高等级。
+- Re-covered 等资源包的附魔书纹理扩展属于实例侧补丁，不在本模组内；模组本身只负责等级逻辑。
+
+## 从源码构建
+
+本项目针对 26.3 未混淆客户端，使用纯 javac + PowerShell，不依赖 Gradle。
+
+需要：JDK 25、一个 26.3 实例（含版本 JSON、客户端 jar 与 libraries）、Windows PowerShell。
+
+~~~powershell
+powershell -ExecutionPolicy Bypass -File .\build.ps1
+~~~
+
+自定义实例路径或版本目录：
+
+~~~powershell
+powershell -ExecutionPolicy Bypass -File .\build.ps1 -McDir "C:\path\.minecraft" -Version "26.3-Fabric_GA"
+~~~
+
+产物：build/EnchantmentPlus_v1.4.0_26.3.jar。
+
+说明：libs/fml-loader-12.0.17.jar 是 NeoForged FancyModLoader 的编译期依赖（LGPL-2.1），仅为离线构建方便而随仓库提供；来源为 maven.neoforged.net。
+
+## 项目结构
+
+~~~text
+src/main/java/com/locyne/enchantmentplus/
+  EnchantmentPlusConfig.java     配置、硬上限、等级/显示逻辑
+  AnvilTweaks.java               铁砧合并与费用缩放
+  ConfigScreen.java              内置 JSON 编辑器（回退）
+  client/ClothConfigScreen.java  Cloth Config 可视化界面
+  client/ConfigScreens.java      Cloth / JSON 屏幕选择
+  fabric/                        Fabric 入口与 Mod Menu 集成
+  neoforge/                      NeoForge 入口与配置界面注册
+  mixin/                         附魔等级、附魔台、战利品、铁砧 Mixin
+src/main/resources/
+  fabric.mod.json                Fabric 元数据
+  META-INF/neoforge.mods.toml    NeoForge 元数据
+  enchantmentplus.*.mixins.json  平台各自的 Mixin 配置
+  assets/enchantmentplus/lang/   en_us / zh_cn
+build.ps1                        构建脚本
+~~~
+
+## 分支与版本
+
+| 分支 | 用途 |
+|---|---|
+| master | 稳定发布 |
+| release | 预发布 |
+| dev | 日常开发 |
+| feature/* | 功能分支，从 dev 迁出，测试后合并回 dev |
+
+版本号遵循 vMAJOR.MINOR.PATCH；jar 命名格式为 EnchantmentPlus_v<version>_26.3.jar。
+
+## 更新日志
+
+见 [CHANGELOG.md](CHANGELOG.md)。
+
+## 许可
+
+MIT © 2026 locyne。
+
+硬上限与机制说明参考 [中文 Minecraft Wiki](https://zh.minecraft.wiki/) 对应附魔页面。
