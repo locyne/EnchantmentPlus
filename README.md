@@ -1,5 +1,7 @@
 # Enchantment Plus · 附魔增强
 
+![Enchantment Plus icon](src/main/resources/icon.png)
+
 Minecraft 26.3 · Fabric + NeoForge 通用 · 作者 locyne
 
 Enchantment Plus is a Fabric/NeoForge mod for Minecraft 26.3 that makes enchantment maximum levels configurable (1–500), scales the enchanting table, loot and librarian trades, adds anvil book merging with level-scaled XP costs, and ships a Cloth Config settings screen with a built-in JSON editor fallback.
