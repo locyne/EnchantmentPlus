@@ -35,6 +35,10 @@ if ($modmenu) { $cp.Add($modmenu.FullName) } else { Write-Warning "ModMenu jar n
 $neoforgeJar = Get-ChildItem (Join-Path $McDir "libraries\net\neoforged\neoforge") -Recurse -Filter "*26.3*-universal.jar" -ErrorAction SilentlyContinue | Select-Object -First 1
 if ($neoforgeJar) { $cp.Add($neoforgeJar.FullName) } else { Write-Warning "NeoForge universal jar not found" }
 
+# Cloth Config API (visual config screen)
+$cloth = Get-ChildItem (Join-Path $verDir "mods") -Filter "cloth-config-*.jar" -ErrorAction SilentlyContinue | Select-Object -First 1
+if ($cloth) { $cp.Add($cloth.FullName) } else { Write-Warning "Cloth Config jar not found; visual screen will use the JSON fallback" }
+
 $fml = Join-Path $root "libs\fml-loader-12.0.17.jar"
 if (Test-Path $fml) { $cp.Add($fml) }
 $cpString = ($cp | Select-Object -Unique) -join ";"
@@ -50,7 +54,7 @@ if ($LASTEXITCODE -ne 0) { throw "javac failed" }
 
 Copy-Item (Join-Path $root "src\main\resources\*") $out -Recurse -Force
 
-$jarPath = Join-Path $dist "EnchantmentPlus_v1.1.0_26.3.jar"
+$jarPath = Join-Path $dist "EnchantmentPlus_v1.4.0_26.3.jar"
 if (Test-Path $jarPath) { Remove-Item $jarPath -Force }
 & $jarTool --create --file $jarPath -C $out .
 if ($LASTEXITCODE -ne 0) { throw "jar failed" }
