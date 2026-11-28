@@ -1,4 +1,4 @@
-package com.xaeka.enchantmentplus;
+package com.locyne.enchantmentplus;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;

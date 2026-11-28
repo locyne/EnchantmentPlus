@@ -1,4 +1,4 @@
-package com.xaeka.enchantmentplus;
+package com.locyne.enchantmentplus;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -29,7 +29,6 @@ public final class EnchantmentPlusConfig {
     private static final Path CONFIG_PATH = Path.of("config", "enchantmentplus.json");
 
     public static final int ABSOLUTE_MAX = 500;
-    public static final int TABLE_HARD_MAX = 50;
 
     /** Mechanically safe upper limits (config values are clamped to these). */
     private static final Map<String, Integer> HARD_CAPS = new LinkedHashMap<>();
@@ -50,7 +49,31 @@ public final class EnchantmentPlusConfig {
         HARD_CAPS.put("minecraft:loyalty", 86);
         HARD_CAPS.put("minecraft:piercing", 127);
         HARD_CAPS.put("minecraft:soul_speed", 100);
+        HARD_CAPS.put("minecraft:lure", 5);
         HARD_CAPS.put("minecraft:riptide", 3);
+    }
+
+    /** Human-readable reason keys for enchantments whose cap is below 500. */
+    private static final Map<String, String> CAP_REASONS = new LinkedHashMap<>();
+    static {
+        CAP_REASONS.put("minecraft:infinity", "enchantmentplus.reason.infinity");
+        CAP_REASONS.put("minecraft:mending", "enchantmentplus.reason.mending");
+        CAP_REASONS.put("minecraft:silk_touch", "enchantmentplus.reason.silk_touch");
+        CAP_REASONS.put("minecraft:channeling", "enchantmentplus.reason.channeling");
+        CAP_REASONS.put("minecraft:aqua_affinity", "enchantmentplus.reason.aqua_affinity");
+        CAP_REASONS.put("minecraft:binding_curse", "enchantmentplus.reason.curse");
+        CAP_REASONS.put("minecraft:vanishing_curse", "enchantmentplus.reason.curse");
+        CAP_REASONS.put("minecraft:flame", "enchantmentplus.reason.flame");
+        CAP_REASONS.put("minecraft:depth_strider", "enchantmentplus.reason.depth_strider");
+        CAP_REASONS.put("minecraft:riptide", "enchantmentplus.reason.riptide");
+        CAP_REASONS.put("minecraft:quick_charge", "enchantmentplus.reason.quick_charge");
+        CAP_REASONS.put("minecraft:swift_sneak", "enchantmentplus.reason.swift_sneak");
+        CAP_REASONS.put("minecraft:frost_walker", "enchantmentplus.reason.frost_walker");
+        CAP_REASONS.put("minecraft:multishot", "enchantmentplus.reason.multishot");
+        CAP_REASONS.put("minecraft:loyalty", "enchantmentplus.reason.loyalty");
+        CAP_REASONS.put("minecraft:piercing", "enchantmentplus.reason.piercing");
+        CAP_REASONS.put("minecraft:soul_speed", "enchantmentplus.reason.soul_speed");
+        CAP_REASONS.put("minecraft:lure", "enchantmentplus.reason.lure");
     }
 
     /** Defaults that differ from "min(10, hard cap)". */
@@ -118,7 +141,7 @@ public final class EnchantmentPlusConfig {
                 boolean hasVersion = json.contains("\"configVersion\"");
                 EnchantmentPlusConfig loaded = GSON.fromJson(json, EnchantmentPlusConfig.class);
                 if (loaded != null) {
-                    sanitize(loaded);
+                    boolean clamped = sanitize(loaded);
                     if (!hasVersion || loaded.configVersion != 2) {
                         try {
                             Files.copy(CONFIG_PATH, CONFIG_PATH.resolveSibling("enchantmentplus.json.v1.bak"),
@@ -128,6 +151,10 @@ public final class EnchantmentPlusConfig {
                         Files.writeString(CONFIG_PATH, GSON.toJson(def), StandardCharsets.UTF_8);
                         LOGGER.info("[EnchantmentPlus] migrated config to v2 defaults (old file backed up as enchantmentplus.json.v1.bak)");
                         return def;
+                    }
+                    if (clamped) {
+                        Files.writeString(CONFIG_PATH, GSON.toJson(loaded), StandardCharsets.UTF_8);
+                        LOGGER.info("[EnchantmentPlus] clamped config values to current hard caps");
                     }
                     LOGGER.info("[EnchantmentPlus] loaded config: {} entries, display={}, tableMax={}, lootMax={}",
                             loaded.enchantments.size(), loaded.displayMode, loaded.tableMaxLevel, loaded.lootMaxLevel);
@@ -144,7 +171,8 @@ public final class EnchantmentPlusConfig {
         return def;
     }
 
-    private static void sanitize(EnchantmentPlusConfig cfg) {
+    private static boolean sanitize(EnchantmentPlusConfig cfg) {
+        boolean changed = false;
         if (cfg.displayMode == null || (!cfg.displayMode.equalsIgnoreCase("ARABIC") && !cfg.displayMode.equalsIgnoreCase("ROMAN"))) {
             cfg.displayMode = "ARABIC";
         }
@@ -163,6 +191,15 @@ public final class EnchantmentPlusConfig {
         if (cfg.enchantments == null) {
             cfg.enchantments = new LinkedHashMap<>();
         }
+        for (Map.Entry<String, Integer> entry : cfg.enchantments.entrySet()) {
+            int cap = hardCapOf(entry.getKey());
+            int clamped = Math.max(1, Math.min(entry.getValue() == null ? 1 : entry.getValue(), cap));
+            if (!Integer.valueOf(clamped).equals(entry.getValue())) {
+                entry.setValue(clamped);
+                changed = true;
+            }
+        }
+        return changed;
     }
 
     /** Applies a JSON string (from the in-game editor). Returns an error message or null. */
@@ -192,6 +229,59 @@ public final class EnchantmentPlusConfig {
         return GSON.toJson(defaults());
     }
 
+    public static java.util.List<String> enchantmentIds() {
+        java.util.List<String> ids = new java.util.ArrayList<>(VANILLA_IDS.length);
+        for (String id : VANILLA_IDS) {
+            ids.add("minecraft:" + id);
+        }
+        return ids;
+    }
+
+    public static int hardCapOf(String fullId) {
+        return HARD_CAPS.getOrDefault(fullId, ABSOLUTE_MAX);
+    }
+
+    /** Translation key explaining why an enchantment has a cap below 500, or null. */
+    public static String capReasonKey(String fullId) {
+        return CAP_REASONS.get(fullId);
+    }
+
+    public static int defaultOf(String fullId) {
+        return DEFAULT_OVERRIDES.getOrDefault(fullId, Math.min(10, hardCapOf(fullId)));
+    }
+
+    /** Vanilla translation key for an enchantment id, or null for modded ids. */
+    public static String translationKey(String fullId) {
+        if (fullId.startsWith("minecraft:")) {
+            return "enchantment.minecraft." + fullId.substring("minecraft:".length());
+        }
+        return null;
+    }
+
+    public static EnchantmentPlusConfig copyOfCurrent() {
+        EnchantmentPlusConfig copy = GSON.fromJson(currentJson(), EnchantmentPlusConfig.class);
+        if (copy == null) {
+            copy = defaults();
+        }
+        sanitize(copy);
+        return copy;
+    }
+
+    /** Persists a config edited by the GUI and makes it live immediately. */
+    public static synchronized void saveFromGui(EnchantmentPlusConfig cfg) {
+        try {
+            sanitize(cfg);
+            cfg.configVersion = 2;
+            Files.createDirectories(CONFIG_PATH.getParent());
+            Files.writeString(CONFIG_PATH, GSON.toJson(cfg), StandardCharsets.UTF_8);
+            instance = cfg;
+            arabic = "ARABIC".equalsIgnoreCase(cfg.displayMode);
+            LOGGER.info("[EnchantmentPlus] config saved from GUI ({} entries)", cfg.enchantments.size());
+        } catch (IOException e) {
+            LOGGER.error("[EnchantmentPlus] failed to save config from GUI", e);
+        }
+    }
+
     public static int maxLevel(Enchantment enchantment) {
         int vanilla = enchantment.definition().maxLevel();
         String id = idOf(enchantment);
@@ -211,7 +301,7 @@ public final class EnchantmentPlusConfig {
     }
 
     public static int tableMax() {
-        return Math.max(1, Math.min(Math.min(get().tableMaxLevel, TABLE_HARD_MAX), ABSOLUTE_MAX));
+        return Math.max(1, Math.min(get().tableMaxLevel, ABSOLUTE_MAX));
     }
 
     public static int lootMax() {
